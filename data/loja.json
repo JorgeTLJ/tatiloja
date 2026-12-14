@@ -82,6 +82,34 @@
   },
   "products": [
     {
+      "id": "regata-canelada-gola-americana-alice-off-white-com-contraste-preto",
+      "name": "Regata Canelada Gola Americana Alice – Off-White com Contraste Preto",
+      "cat": "Regatas",
+      "price": 79,
+      "oldPrice": null,
+      "sizes": [
+        "P",
+        "M",
+        "G",
+        "GG"
+      ],
+      "desc": "O básico elevado com sofisticação e atitude.\n\nA Regata Alice une o conforto imbatível do algodão canelado com o design contemporâneo de inspiração esportiva e urbana. Com modelagem gola americana (halter neck) e vivo contrastante em preto, ela emoldura os ombros de maneira elegante, tornando-se aquela peça curinga indispensável no guarda-roupa.",
+      "imgs": [
+        "img/regata-canelada-gola-americana-alice-off-white-com-contraste-preto-mxnp89vt0.jpg",
+        "img/regata-canelada-gola-americana-alice-off-white-com-contraste-preto-mxnp8bwv1.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "stock": {
+        "P": 1,
+        "M": 1,
+        "G": 1,
+        "GG": 1
+      },
+      "alt": "Regata Canelada Gola Americana Alice – Off-White com Contraste Preto"
+    },
+    {
       "id": "vestido-longo-tomara-que-caia-serena-floral-azul-nevoa",
       "name": "Vestido Longo Tomara que Caia Serena Floral – Azul Névoa",
       "cat": "Vestidos",
