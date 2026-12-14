@@ -82,6 +82,25 @@
   },
   "products": [
     {
+      "id": "brinco",
+      "name": "Brinco",
+      "cat": "Brincos",
+      "price": 149,
+      "oldPrice": null,
+      "sizes": [
+        "Único"
+      ],
+      "desc": "",
+      "imgs": [
+        "img/brinco-mxnk1rq20.jpg",
+        "img/brinco-mxnk20ku1.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "alt": "Brinco"
+    },
+    {
       "id": "colar-2",
       "name": "Colar 2",
       "cat": "Colares",
