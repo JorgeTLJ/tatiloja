@@ -82,6 +82,34 @@
   },
   "products": [
     {
+      "id": "regata-canelada-gola-americana-alice-preta-com-contraste-branco",
+      "name": "Regata Canelada Gola Americana Alice – Preta com Contraste Branco",
+      "cat": "Regatas",
+      "price": 79,
+      "oldPrice": null,
+      "sizes": [
+        "P",
+        "M",
+        "G",
+        "GG"
+      ],
+      "desc": "A Regata Alice na versão preta traz a perfeita fusão entre o estilo esportivo retrô e a sofisticação urbana. Desenvolvida em malha canelada premium, ela apresenta modelagem gola americana (halter neck) com debrum contrastante em branco, criando uma moldura geométrica e elegante para os ombros e colo.",
+      "imgs": [
+        "img/regata-canelada-gola-americana-alice-preta-com-contraste-branco-mxnpcgk30.jpg",
+        "img/regata-canelada-gola-americana-alice-preta-com-contraste-branco-mxnpcild1.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "stock": {
+        "P": 1,
+        "M": 1,
+        "G": 1,
+        "GG": 1
+      },
+      "alt": "Regata Canelada Gola Americana Alice – Preta com Contraste Branco"
+    },
+    {
       "id": "regata-canelada-gola-americana-alice-off-white-com-contraste-preto",
       "name": "Regata Canelada Gola Americana Alice – Off-White com Contraste Preto",
       "cat": "Regatas",
