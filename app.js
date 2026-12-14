@@ -61,7 +61,7 @@ function checkoutText() {
 
 function renderBag() {
   const n = bagCount();
-  $('#bagCount').textContent = n;
+  $('#bagCount').textContent = n; const pc = $('#pBagCount'); if (pc) pc.textContent = n;
   const list = $('#bagList');
   list.innerHTML = '';
   bag.forEach((i, idx) => {
@@ -236,7 +236,7 @@ function hideLayer() {
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-close]')) hideLayer(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') hideLayer(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (openLayer) hideLayer(); else if (productOpen) closeProduct(); } });
 $('#bagBtn').addEventListener('click', () => showLayer($('#bagLayer'), '.close'));
 
 function priceHtml(p) {
@@ -244,26 +244,68 @@ function priceHtml(p) {
 }
 
 /* ============ PRODUTO ============ */
+
+/* ============ PÁGINA DO PRODUTO (?p=id) ============ */
+let productOpen = false;
+const BASE_TITLE = document.title;
+function showProductPage(p, push) {
+  const L = $('#productLayer');
+  L.hidden = false; L.scrollTop = 0; productOpen = true;
+  document.documentElement.classList.add('p-open');
+  document.title = p.name + ' | Tati Loja';
+  $('#pCrumbs').textContent = 'Catálogo  /  ' + p.cat + '  /  ' + p.name;
+  if (push) { try { history.pushState({ p: p.id }, '', '?p=' + encodeURIComponent(p.id)); } catch (e) {} }
+}
+function hideProductPage() {
+  if (!productOpen) return;
+  $('#productLayer').hidden = true; productOpen = false;
+  document.documentElement.classList.remove('p-open');
+  document.title = BASE_TITLE;
+}
+function closeProduct() {
+  if (!productOpen) return;
+  if (history.state && history.state.p && !history.state.direct) history.back();
+  else { try { history.replaceState(null, '', location.pathname); } catch (e) {} hideProductPage(); }
+}
+$('#pBack').addEventListener('click', closeProduct);
+$('#pBagBtn').addEventListener('click', () => showLayer($('#bagLayer'), '.close'));
+window.addEventListener('popstate', () => {
+  const id = new URLSearchParams(location.search).get('p');
+  if (id && byId[id]) openProduct(id, false); else hideProductPage();
+});
+$('#pShare').addEventListener('click', async () => {
+  const url = location.origin + location.pathname + '?p=' + encodeURIComponent(current.id);
+  try {
+    if (navigator.share) await navigator.share({ title: current.name + ' | Tati Loja', url });
+    else { await navigator.clipboard.writeText(url); toast('Link copiado'); }
+  } catch (e) {}
+});
+
 /* ============ GALERIA DA FICHA ============ */
 let galIdx = 0, galP = null;
 function showPhoto(i) {
   if (!galP) return;
   galIdx = (i + galP.imgs.length) % galP.imgs.length;
   $('#pImg').src = galP.imgs[galIdx];
-  document.querySelectorAll('#pDots button').forEach((d, k) => d.classList.toggle('on', k === galIdx));
+  document.querySelectorAll('#pDots button, #pThumbs button').forEach(d => d.classList.toggle('on', Number(d.dataset.k) === galIdx));
 }
 function buildGallery(p) {
   galP = p; galIdx = 0;
-  const dots = $('#pDots'); dots.innerHTML = '';
+  const dots = $('#pDots'), thumbs = $('#pThumbs'); dots.innerHTML = ''; thumbs.innerHTML = '';
   const multi = p.imgs.length > 1;
-  $('#pPrev').hidden = $('#pNext').hidden = dots.hidden = !multi;
+  $('#pPrev').hidden = $('#pNext').hidden = dots.hidden = thumbs.hidden = !multi;
   if (!multi) return;
   p.imgs.forEach((u, k) => {
     const d = document.createElement('button');
     d.type = 'button'; d.setAttribute('aria-label', 'Foto ' + (k + 1) + ' de ' + p.imgs.length);
+    d.dataset.k = String(k);
     d.addEventListener('click', () => showPhoto(k));
     dots.appendChild(d);
-    new Image().src = u;
+    const t = document.createElement('button');
+    t.type = 'button'; t.dataset.k = String(k); t.setAttribute('aria-label', 'Ver foto ' + (k + 1));
+    t.innerHTML = '<img alt="" src="' + u + '">';
+    t.addEventListener('click', () => showPhoto(k));
+    thumbs.appendChild(t);
   });
   showPhoto(0);
 }
@@ -279,8 +321,8 @@ $('#pNext').addEventListener('click', () => showPhoto(galIdx + 1));
 })();
 
 let current = null, chosen = null;
-function openProduct(id) {
-  const p = byId[id]; current = p; chosen = null;
+function openProduct(id, push = true) {
+  const p = byId[id]; if (!p) return; current = p; chosen = null;
   $('#pImg').src = p.imgs[0]; $('#pImg').alt = (p.alt || p.name);
   buildGallery(p);
   $('#pCat').textContent = p.cat; $('#pTitle').textContent = p.name;
@@ -306,21 +348,21 @@ function openProduct(id) {
     box.appendChild(b);
   });
   const w = $('#pWhats'); w.removeAttribute('href'); w.setAttribute('aria-disabled', 'true');
-  showLayer($('#productLayer'), '.size');
+  showProductPage(p, push);
 }
 $('#pBuy').addEventListener('click', () => {
   if (outNow(current)) { $('#pError').textContent = 'Peça esgotada no momento. Chame no WhatsApp para saber da reposição.'; return; }
   if (!chosen) { $('#pError').textContent = 'Escolha um tamanho para continuar.'; return; }
   const r = addToBag(current.id, chosen);
   if (r !== true) { $('#pError').textContent = r > 0 ? 'Só temos ' + r + (r === 1 ? ' unidade' : ' unidades') + ' desse tamanho e já estão na sua sacola.' : 'Esse tamanho acabou.'; return; }
-  hideLayer(); showLayer($('#bagLayer'), '.close');
+  showLayer($('#bagLayer'), '.close');
 });
 $('#pAdd').addEventListener('click', () => {
   if (outNow(current)) { $('#pError').textContent = 'Peça esgotada no momento. Chame no WhatsApp para saber da reposição.'; return; }
   if (!chosen) { $('#pError').textContent = 'Escolha um tamanho para continuar.'; return; }
   const r = addToBag(current.id, chosen);
   if (r !== true) { $('#pError').textContent = r > 0 ? 'Só temos ' + r + (r === 1 ? ' unidade' : ' unidades') + ' desse tamanho e já estão na sua sacola.' : 'Esse tamanho acabou.'; return; }
-  hideLayer(); toast('Adicionado à sacola');
+  toast('Adicionado à sacola');
 });
 $('#pWhats').addEventListener('click', e => {
   if ($('#pWhats').getAttribute('aria-disabled') === 'true') { e.preventDefault(); $('#pError').textContent = 'Escolha um tamanho para continuar.'; }
@@ -375,12 +417,12 @@ function renderGrid() {
   if (sort === 'desc') items = [...items].sort((a, b) => b.price - a.price);
   $('#count').textContent = items.length + (items.length === 1 ? ' peça' : ' peças');
   items.forEach(p => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'card';
+    const b = document.createElement('a');
+    b.href = '?p=' + encodeURIComponent(p.id); b.className = 'card';
     b.setAttribute('aria-label', p.name + ', ' + brl.format(p.price));
     b.innerHTML = '<span class="media">' + p.imgs.map((u, i) => '<img' + (i ? ' class="alt"' : '') + ' loading="lazy" alt="' + (i ? '' : (p.alt || p.name)) + '" src="' + u + '" width="600" height="800">').join('') + '<span class="add">' + (outNow(p) ? 'Esgotado' : '<b>Compre já</b><span>Escolher tamanho</span>') + '</span>' + (outNow(p) ? '<span class="sold">Esgotado</span>' : '') + '</span>' +
       '<span class="info"><span class="cat">' + p.cat + '</span><span class="name">' + p.name + '</span><span class="price">' + priceHtml(p) + '</span></span>';
-    b.addEventListener('click', () => openProduct(p.id));
+    b.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); openProduct(p.id); });
     grid.appendChild(b);
   });
   startSlides();
@@ -435,5 +477,10 @@ document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click'
   if (el.dataset.go === 'home') showWelcome(); else { setSection(el.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 }));
 let seen = false; try { seen = sessionStorage.getItem('tatiloja.entrou') === '1'; } catch (e) {}
-if (seen || location.hash.length > 1) { welcome.hidden = true; } else { root.classList.add('w-open'); }
+const directId = new URLSearchParams(location.search).get('p');
+if (seen || location.hash.length > 1 || (directId && byId[directId])) { welcome.hidden = true; } else { root.classList.add('w-open'); }
+if (directId && byId[directId]) {
+  try { sessionStorage.setItem('tatiloja.entrou', '1'); history.replaceState({ p: directId, direct: true }, '', location.search); } catch (e) {}
+  openProduct(directId, false);
+}
 }

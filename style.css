@@ -342,3 +342,34 @@ footer p a { color: var(--gold); text-decoration: underline; text-underline-offs
 .pm .pic .dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.7); box-shadow: 0 0 0 1px rgba(0,0,0,.15); cursor: pointer; }
 .pm .pic .dots button.on { background: var(--gold); }
 .pm .pic .dots[hidden], .pm .pic .gnav[hidden] { display: none; }
+
+/* ===== Página do produto ===== */
+#productLayer { display: block; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); padding: 0; }
+#productLayer[hidden] { display: none; }
+html.p-open, html.p-open body { overflow: hidden; }
+.ptop { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.ptop-in { max-width: 1180px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pback { border: 0; background: transparent; font: inherit; font-weight: 500; color: var(--ink); padding: 8px 0; cursor: pointer; }
+.pback:hover { color: var(--gold); }
+.pwrap { max-width: 1180px; margin: 0 auto; padding: 14px 20px 56px; }
+.crumbs { font-size: 13px; color: var(--muted); margin: 0 0 14px; white-space: pre-wrap; }
+.pm { gap: 14px 32px; }
+.pm .pic { order: 1; border-radius: 16px; overflow: hidden; }
+.pm .thumbs { order: 2; display: flex; gap: 8px; overflow-x: auto; padding: 2px; }
+.pm .thumbs[hidden] { display: none; }
+.pm .thumbs button { flex: 0 0 64px; aspect-ratio: 3 / 4; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: var(--pink-soft); cursor: pointer; }
+.pm .thumbs button.on { border-color: var(--gold); }
+.pm .thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pm .body { order: 3; padding: 8px 0 0; }
+.share { align-self: flex-start; }
+@media (min-width: 820px) {
+  .pm { grid-template-columns: 84px minmax(0, 1fr) minmax(340px, 430px); align-items: start; }
+  .pm .thumbs { order: 0; flex-direction: column; overflow: visible; position: sticky; top: 76px; }
+  .pm .thumbs button { flex: none; width: 100%; }
+  .pm .pic { order: 1; }
+  .pm .pic img { max-height: calc(100dvh - 130px); height: auto; min-height: 0; aspect-ratio: 3 / 4; width: 100%; object-fit: contain; }
+  .pm .body { order: 2; position: sticky; top: 76px; padding: 8px 0; }
+}
+@media (min-width: 820px) { .pm:has(.thumbs[hidden]) { grid-template-columns: minmax(0, 1fr) minmax(340px, 430px); } }
+.card { text-decoration: none; color: inherit; cursor: pointer; }
+@media (min-width: 820px) { .pm .pic { background: transparent; } }
