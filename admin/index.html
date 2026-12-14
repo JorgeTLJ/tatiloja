@@ -22,6 +22,13 @@
 </header>
 
 <main class="wrap">
+  <section id="locked" class="panel" hidden>
+    <h1>Acesso restrito</h1>
+    <p class="muted">Esta área é só para a administração da loja.</p>
+    <p class="err" id="lockedMsg" role="alert"></p>
+    <p><a class="btn" href="../">Ir para a loja</a></p>
+  </section>
+
   <section id="login" class="panel" hidden>
     <h1>Entrar no painel</h1>
     <p class="muted">O painel grava as alterações direto no repositório do site, usando a sua conta do GitHub. Cole abaixo o <strong>token de acesso</strong> (só aparece uma vez). Ele fica salvo apenas neste navegador.</p>
@@ -29,7 +36,7 @@
       <ol>
         <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
         <li>Nome: <b>Painel Tati Loja</b>. Validade: <b>1 ano</b>.</li>
-        <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque <b>tatiloja</b>.</li>
+        <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque <b>tatiloja</b> e <b>tldados</b>.</li>
         <li>Em <b>Permissions → Repository permissions</b>, coloque <b>Contents: Read and write</b>.</li>
         <li>Clique em <b>Generate token</b> e copie o código que começa com <code>github_pat_</code>.</li>
       </ol>
@@ -150,7 +157,7 @@
   </form>
 </div>
 
-<script src="admin.js"></script>
-<script src="vendas.js"></script>
+<script src="admin.js?v=1797274661"></script>
+<script src="vendas.js?v=1797274661"></script>
 </body>
 </html>

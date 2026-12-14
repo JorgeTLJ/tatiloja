@@ -229,14 +229,24 @@ $('#saveBtn').addEventListener('click', async () => {
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
 /* ---------- Entrada ---------- */
+/* A tela do token só aparece em /admin/#acesso. Em qualquer outro caso, quem não tem o token vê "Acesso restrito". */
+const gateOpen = () => location.hash === '#acesso';
+function showGate(msg) {
+  $('#app').hidden = true; $('#logout').hidden = true;
+  const open = gateOpen();
+  $('#login').hidden = !open; $('#locked').hidden = open;
+  $('#loginErr').textContent = open && msg ? msg : '';
+  $('#lockedMsg').textContent = !open && msg ? msg : '';
+}
+window.addEventListener('hashchange', () => { if (!token) showGate(); });
 async function enter() {
   try { await load(); } catch (err) {
-    token = ''; try { localStorage.removeItem('tatiloja.token'); } catch (_) {}
-    $('#login').hidden = false; $('#app').hidden = true; $('#logout').hidden = true;
-    $('#loginErr').textContent = err.status === 401 || err.status === 403 || err.status === 404 ? 'Token recusado. Confira se copiou inteiro e se ele tem acesso ao repositório tatiloja.' : 'Não consegui conectar ao GitHub. Tente de novo.';
+    const auth = err.status === 401 || err.status === 403 || err.status === 404;
+    if (auth) { token = ''; try { localStorage.removeItem('tatiloja.token'); } catch (_) {} }
+    showGate(auth ? 'Token recusado. Confira se copiou inteiro e se ele tem acesso aos repositórios tatiloja e tldados.' : 'Não consegui conectar ao GitHub. Recarregue a página para tentar de novo.');
     return;
   }
-  $('#login').hidden = true; $('#app').hidden = false; $('#logout').hidden = false; $('#loginErr').textContent = ''; render();
+  $('#login').hidden = true; $('#locked').hidden = true; $('#app').hidden = false; $('#logout').hidden = false; $('#loginErr').textContent = ''; render();
   if (window.afterLogin) window.afterLogin();
 }
 $('#loginForm').addEventListener('submit', e => {
@@ -249,6 +259,6 @@ $('#logout').addEventListener('click', () => {
   try { localStorage.removeItem('tatiloja.token'); } catch (_) {}
   location.reload();
 });
-if (token) enter(); else $('#login').hidden = false;
+if (token) enter(); else showGate();
 
 $('#eSizes').addEventListener('input', () => { if (editing) renderStock(); });
