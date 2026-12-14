@@ -392,7 +392,7 @@ function renderChips() {
     box.appendChild(b);
   };
   mk('Ver tudo', 'Todos');
-  if (section !== 'Todos') subCats().forEach(c => mk(c, c));
+  subCats().forEach(c => mk(c, c));
   const sw = $('#switch'); sw.innerHTML = '';
   const link = (label, target) => {
     const b = document.createElement('button');
