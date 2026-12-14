@@ -42,6 +42,38 @@ function vstatus(m, k) { const s = $('#vstatus'); s.textContent = m || ''; s.cla
 /* ---------- Pedidos do site ---------- */
 const cepFmt = c => String(c || '').replace(/^(\d{5})(\d{3})$/, '$1-$2');
 const telFmt = t => { const d = String(t || '').replace(/^55(?=\d{10,11}$)/, ''); return d.length === 11 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7) : d.length === 10 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6) : d; };
+
+/* ---------- Mensagem de WhatsApp para o cliente ---------- */
+const LOJA_END = 'Rua Doutor Ferreira Lopes, 659, São Paulo/SP';
+function podeAvisar(v) {
+  const retira = v.entrega && v.entrega.tipo === 'retirada';
+  return v.origem === 'site' && v.status === 'pago' && v.contato && v.contato.telefone && (!v.enviado || !retira);
+}
+function msgCliente(v, rastreio) {
+  const nome = (v.cliente || '').trim().split(/\s+/)[0] || '';
+  const retira = v.entrega && v.entrega.tipo === 'retirada', combinar = v.entrega && v.entrega.tipo === 'combinar';
+  const end = v.entrega && v.entrega.endereco;
+  const itens = v.items.map(i => '• ' + i.qty + 'x ' + i.name + (i.size && i.size !== 'Único' ? ' (' + i.size + ')' : '')).join('\n');
+  const ped = ((v.obs || '').match(/Pedido\s+(\w+)/) || [])[1];
+  const servico = (v.entrega && v.entrega.regiao) || 'Correios';
+  const como = retira ? 'Retirada na loja' : combinar ? 'Entrega combinada com a loja' : servico + (end ? ' para ' + end.cidade + '/' + end.uf : '');
+  const ola = 'Olá' + (nome ? ', ' + nome : '') + '! 💖 Aqui é da Tati Loja.\n\n';
+  const rod = '\n\nQualquer dúvida é só chamar por aqui. 🌸\n_Tati Loja · Moda feminina e semijoias_';
+  if (v.enviado) {
+    return ola + 'Sua peça acaba de ser postada! 📦✨\n\n' + itens + '\n\n🚚 Envio: ' + como +
+      (rastreio ? '\n🔎 Código de rastreio: *' + rastreio + '*\nAcompanhe em: https://www.melhorrastreio.com.br/rastreio/' + encodeURIComponent(rastreio) : '\nAssim que tivermos o código de rastreio, mandamos por aqui.') + rod;
+  }
+  return ola + 'Recebemos o seu pedido e o pagamento já foi confirmado. Muito obrigada pela compra! ✨\n\n🛍️ *Seu pedido*\n' + itens +
+    '\n\n💰 Total: ' + money(totalVenda(v)) + '\n📦 ' + (retira ? 'Retirada na loja: ' + LOJA_END : 'Entrega: ' + como) + (ped ? '\n🔖 Pedido: ' + ped : '') + '\n\n' +
+    (retira ? 'Sua peça já está separada. Combine com a gente o melhor horário para retirar.' : 'Assim que a sua peça for postada, avisamos por aqui com o código de rastreio.') + rod;
+}
+function avisarCliente(v) {
+  let rastreio = '';
+  const retira = v.entrega && v.entrega.tipo === 'retirada';
+  if (v.enviado && !retira) { const r = prompt('Código de rastreio (deixe em branco se ainda não tiver):'); if (r === null) return; rastreio = r.trim(); }
+  const tel = String(v.contato.telefone).replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+  window.open('https://wa.me/55' + tel + '?text=' + encodeURIComponent(msgCliente(v, rastreio)), '_blank', 'noopener');
+}
 const enderecoTxt = e => e && e.endereco ? e.endereco.rua + ', ' + e.endereco.numero + (e.endereco.compl ? ' - ' + e.endereco.compl : '') + ' — ' + e.endereco.bairro + ', ' + e.endereco.cidade + '/' + e.endereco.uf + ' · CEP ' + cepFmt(e.endereco.cep) : '';
 const paraEnviar = v => v.origem === 'site' && v.status === 'pago' && !v.enviado;
 
@@ -201,7 +233,7 @@ function renderVendas() {
     return '<article class="sale ' + v.status + '" data-id="' + esc(v.id) + '"><div class="top"><strong>' + fmtDate(v.date) + '</strong>' + (v.cliente ? '<span>' + esc(v.cliente) + '</span>' : '') + tag + '<span class="tot">' + money(totalVenda(v)) + '</span></div>' +
       '<div class="it">' + v.items.map(i => i.qty + 'x ' + esc(i.name) + (i.size ? ' (' + esc(i.size) + ')' : '')).join(' · ') + '</div>' +
       '<div class="meta">' + esc(v.pay) + ' · ' + esc(v.canal) + (v.discount ? ' · desconto ' + money(v.discount) : '') + (v.frete ? ' · frete ' + money(v.frete) : '') + (v.obs ? ' · ' + esc(v.obs) : '') + '</div>' + extra +
-      '<div class="acts"><button type="button" data-a="edit">Editar</button>' + (v.origem === 'site' && v.status === 'pago' ? '<button type="button" data-a="sent">' + (v.enviado ? 'Desfazer ' + (retira ? 'retirada' : 'envio') : (retira ? 'Marcar como retirado' : 'Marcar como enviado')) + '</button>' : '') + (v.status === 'pendente' ? '<button type="button" data-a="paid">Marcar paga</button>' : '') + (v.status !== 'cancelado' ? '<button type="button" data-a="cancel">Cancelar venda</button>' : '') + '<button type="button" class="del" data-a="del">Excluir</button></div></article>';
+      '<div class="acts"><button type="button" data-a="edit">Editar</button>' + (v.origem === 'site' && v.status === 'pago' ? '<button type="button" data-a="sent">' + (v.enviado ? 'Desfazer ' + (retira ? 'retirada' : 'envio') : (retira ? 'Marcar como retirado' : 'Marcar como enviado')) + '</button>' : '') + (podeAvisar(v) ? '<button type="button" data-a="wa">' + (v.enviado ? 'Avisar cliente: enviado' : 'Avisar cliente no WhatsApp') + '</button>' : '') + (v.status === 'pendente' ? '<button type="button" data-a="paid">Marcar paga</button>' : '') + (v.status !== 'cancelado' ? '<button type="button" data-a="cancel">Cancelar venda</button>' : '') + '<button type="button" class="del" data-a="del">Excluir</button></div></article>';
   }).join('') : '<p class="muted">' + (vendas.length ? 'Nenhuma venda com esses filtros.' : 'Nenhuma venda registrada ainda. Clique em “Registrar venda”.') + '</p>');
   $('#fq').addEventListener('input', e => { vf.q = e.target.value; clearTimeout(renderVendas.t); renderVendas.t = setTimeout(() => { renderVendas(); const el = $('#fq'); el.focus(); el.setSelectionRange(99, 99); }, 250); });
   $('#fper').addEventListener('change', e => { vf.per = e.target.value; renderVendas(); });
@@ -210,6 +242,7 @@ function renderVendas() {
     const a = e.target.closest('button') && e.target.closest('button').dataset.a; if (!a) return;
     const i = vendas.findIndex(v => v.id === el.dataset.id), v = vendas[i];
     if (a === 'edit') return openSale(i);
+    if (a === 'wa') return avisarCliente(v);
     if (a === 'sent') return commitSales(() => { v.enviado = !v.enviado; }, 'Pedido: ' + (v.enviado ? 'desfaz' : 'marca') + ' envio');
     if (a === 'paid') return commitSales(() => { v.status = 'pago'; }, 'Venda: marcada como paga');
     if (a === 'cancel') { if (!confirm('Cancelar esta venda? Ela deixa de contar nos números.')) return; return commitSales(() => { v.status = 'cancelado'; }, 'Venda: cancelada'); }
