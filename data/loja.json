@@ -82,6 +82,24 @@
   },
   "products": [
     {
+      "id": "colar",
+      "name": "Colar",
+      "cat": "Colares",
+      "price": 149,
+      "oldPrice": null,
+      "sizes": [
+        "Único"
+      ],
+      "desc": "",
+      "imgs": [
+        "img/colar-mxnds8yj0.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "alt": "Colar"
+    },
+    {
       "id": "teste",
       "name": "Teste",
       "cat": "Regatas",
