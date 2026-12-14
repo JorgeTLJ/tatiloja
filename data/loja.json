@@ -65,10 +65,10 @@
       ],
       "embalagem": {
         "comprimento": 30,
-        "largura": 25,
-        "altura": 8,
-        "alturaExtra": 2,
-        "pesoKg": 0.5
+        "largura": 20,
+        "altura": 4,
+        "alturaExtra": 1,
+        "pesoKg": 0.3
       },
       "diasPreparo": 1
     },
