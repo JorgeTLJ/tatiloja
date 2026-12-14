@@ -83,14 +83,14 @@
   "products": [
     {
       "id": "brinco",
-      "name": "Brinco",
+      "name": "Brinco Cascata de Gotas",
       "cat": "Brincos",
       "price": 149,
       "oldPrice": null,
       "sizes": [
         "Único"
       ],
-      "desc": "",
+      "desc": "Brinco longo em cascata, com gotas transparentes e brilhantes dispostas em fileiras, que balançam e refletem a luz a cada movimento. Leve e sofisticado, é a peça ideal para valorizar um coque ou cabelo preso. Combina com decote em V e vestidos de festa, e é perfeito para casamentos, formaturas e para as festas de fim de ano.",
       "imgs": [
         "img/brinco-mxnk1rq20.jpg",
         "img/brinco-mxnk20ku1.jpg"
@@ -98,7 +98,10 @@
       "mp": "",
       "soldOut": false,
       "visible": true,
-      "alt": "Brinco"
+      "alt": "Brinco",
+      "stock": {
+        "Único": 1
+      }
     },
     {
       "id": "colar-2",
