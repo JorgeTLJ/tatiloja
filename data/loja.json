@@ -82,6 +82,28 @@
   },
   "products": [
     {
+      "id": "vestido-longo-tomara-que-caia-serena-floral-azul-nevoa",
+      "name": "Vestido Longo Tomara que Caia Serena Floral – Azul Névoa",
+      "cat": "Vestidos",
+      "price": 229,
+      "oldPrice": null,
+      "sizes": [
+        "Único"
+      ],
+      "desc": "O Vestido Longo Serena é a escolha perfeita para quem busca sofisticação despretensiosa e frescor. Confeccionado em tecido leve com caimento fluido, ele se destaca pelo tom azul-névoa suave e por uma estampa botânica exclusiva, com flores e folhagens em nuances quentes de pêssego, terracota e creme.",
+      "imgs": [
+        "img/vestido-longo-tomara-que-caia-serena-floral-azul-nevoa-mxnp21oh0.jpg",
+        "img/vestido-longo-tomara-que-caia-serena-floral-azul-nevoa-mxnp23yk1.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "stock": {
+        "Único": 1
+      },
+      "alt": "Vestido Longo Tomara que Caia Serena Floral – Azul Névoa"
+    },
+    {
       "id": "brinco",
       "name": "Brinco Cascata de Gotas",
       "cat": "Brincos",
