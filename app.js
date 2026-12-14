@@ -244,10 +244,45 @@ function priceHtml(p) {
 }
 
 /* ============ PRODUTO ============ */
+/* ============ GALERIA DA FICHA ============ */
+let galIdx = 0, galP = null;
+function showPhoto(i) {
+  if (!galP) return;
+  galIdx = (i + galP.imgs.length) % galP.imgs.length;
+  $('#pImg').src = galP.imgs[galIdx];
+  document.querySelectorAll('#pDots button').forEach((d, k) => d.classList.toggle('on', k === galIdx));
+}
+function buildGallery(p) {
+  galP = p; galIdx = 0;
+  const dots = $('#pDots'); dots.innerHTML = '';
+  const multi = p.imgs.length > 1;
+  $('#pPrev').hidden = $('#pNext').hidden = dots.hidden = !multi;
+  if (!multi) return;
+  p.imgs.forEach((u, k) => {
+    const d = document.createElement('button');
+    d.type = 'button'; d.setAttribute('aria-label', 'Foto ' + (k + 1) + ' de ' + p.imgs.length);
+    d.addEventListener('click', () => showPhoto(k));
+    dots.appendChild(d);
+    new Image().src = u;
+  });
+  showPhoto(0);
+}
+$('#pPrev').addEventListener('click', () => showPhoto(galIdx - 1));
+$('#pNext').addEventListener('click', () => showPhoto(galIdx + 1));
+(function () {
+  let x0 = null; const pic = document.querySelector('#productLayer .pic');
+  pic.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  pic.addEventListener('touchend', e => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) showPhoto(galIdx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+})();
+
 let current = null, chosen = null;
 function openProduct(id) {
   const p = byId[id]; current = p; chosen = null;
   $('#pImg').src = p.imgs[0]; $('#pImg').alt = (p.alt || p.name);
+  buildGallery(p);
   $('#pCat').textContent = p.cat; $('#pTitle').textContent = p.name;
   $('#pPrice').innerHTML = priceHtml(p); $('#pDesc').textContent = p.desc;
   $('#pError').textContent = '';
@@ -343,11 +378,33 @@ function renderGrid() {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'card';
     b.setAttribute('aria-label', p.name + ', ' + brl.format(p.price));
-    b.innerHTML = '<span class="media"><img loading="lazy" alt="' + (p.alt || p.name) + '" src="' + p.imgs[0] + '" width="600" height="800"><span class="add">' + (outNow(p) ? 'Esgotado' : '<b>Compre já</b><span>Escolher tamanho</span>') + '</span>' + (outNow(p) ? '<span class="sold">Esgotado</span>' : '') + '</span>' +
+    b.innerHTML = '<span class="media">' + p.imgs.map((u, i) => '<img' + (i ? ' class="alt"' : '') + ' loading="lazy" alt="' + (i ? '' : (p.alt || p.name)) + '" src="' + u + '" width="600" height="800">').join('') + '<span class="add">' + (outNow(p) ? 'Esgotado' : '<b>Compre já</b><span>Escolher tamanho</span>') + '</span>' + (outNow(p) ? '<span class="sold">Esgotado</span>' : '') + '</span>' +
       '<span class="info"><span class="cat">' + p.cat + '</span><span class="name">' + p.name + '</span><span class="price">' + priceHtml(p) + '</span></span>';
     b.addEventListener('click', () => openProduct(p.id));
     grid.appendChild(b);
   });
+  startSlides();
+}
+
+/* Fotos alternando sozinhas nos cartões (só quando o produto tem 2 ou mais) */
+let slideTimer = null;
+function startSlides() {
+  clearInterval(slideTimer);
+  const medias = [...document.querySelectorAll('#grid .media')].filter(m => m.querySelectorAll('img').length > 1);
+  if (!medias.length || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  medias.forEach((m, k) => { m.dataset.i = '0'; m.dataset.t = String(k % 3); });
+  let tick = 0;
+  slideTimer = setInterval(() => {
+    if (document.hidden) return;
+    tick++;
+    medias.forEach(m => {
+      if (!m.isConnected || tick % 3 !== Number(m.dataset.t)) return;
+      const imgs = m.querySelectorAll('img');
+      const n = (Number(m.dataset.i) + 1) % imgs.length;
+      imgs.forEach((im, i) => im.classList.toggle('on', i === n));
+      m.dataset.i = String(n);
+    });
+  }, 1200);
 }
 if (PAY_URL) fetch(PAY_URL + '/estoque').then(r => r.json()).then(j => { AVAIL = j.estoque || {}; renderGrid(); }).catch(() => {});
 $('#sort').addEventListener('change', e => { sort = e.target.value; renderGrid(); });

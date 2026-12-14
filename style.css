@@ -329,3 +329,16 @@ footer p a { color: var(--gold); text-decoration: underline; text-underline-offs
 
 .size.out, .size:disabled { opacity: .45; text-decoration: line-through; cursor: not-allowed; }
 .left { margin: 8px 0 0; font-size: 13px; color: var(--gold); min-height: 1.2em; }
+
+/* Fotos alternando no cartão */
+.card .media img.alt { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease, transform .5s ease; }
+.card .media img.alt.on { opacity: 1; }
+.card .media img:first-child { transition: transform .5s ease; }
+/* Galeria na ficha */
+.pm .pic { position: relative; }
+.pm .pic .gnav { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.85); color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; box-shadow: var(--shadow); }
+.pm .pic .gnav.prev { left: 10px; } .pm .pic .gnav.next { right: 10px; }
+.pm .pic .dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 8px; }
+.pm .pic .dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.7); box-shadow: 0 0 0 1px rgba(0,0,0,.15); cursor: pointer; }
+.pm .pic .dots button.on { background: var(--gold); }
+.pm .pic .dots[hidden], .pm .pic .gnav[hidden] { display: none; }
