@@ -82,6 +82,28 @@
   },
   "products": [
     {
+      "id": "colar-2",
+      "name": "Colar 2",
+      "cat": "Colares",
+      "price": 149,
+      "oldPrice": null,
+      "sizes": [
+        "Único"
+      ],
+      "desc": "",
+      "imgs": [
+        "img/colar-2-mxnjs50w0.jpg",
+        "img/colar-2-mxnjsbkg1.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "alt": "Colar 2",
+      "stock": {
+        "Único": 1
+      }
+    },
+    {
       "id": "colar",
       "name": "Colar",
       "cat": "Colares",
@@ -98,7 +120,10 @@
       "mp": "",
       "soldOut": false,
       "visible": true,
-      "alt": "Colar"
+      "alt": "Colar",
+      "stock": {
+        "Único": 1
+      }
     },
     {
       "id": "teste",
