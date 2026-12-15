@@ -82,6 +82,25 @@
   },
   "products": [
     {
+      "id": "colar-de-elos-articulados-estruturados-dourado",
+      "name": "Colar de Elos Articulados Estruturados – Dourado",
+      "cat": "Colares",
+      "price": 98,
+      "oldPrice": null,
+      "sizes": [
+        "Único"
+      ],
+      "desc": "Presença elegante e caimento firme para elevar produções do dia a dia à noite.\n\nEste colar em tom dourado reúne elos articulados encaixados com precisão que formam uma linha contínua, texturizada e com brilho quente. O desenho estruturado assenta de forma natural sobre o colo, valorizando tanto looks minimalistas quanto composições mais sofisticadas.",
+      "imgs": [
+        "img/colar-de-elos-articulados-estruturados-dourado-mxoygiwd0.jpg",
+        "img/colar-de-elos-articulados-estruturados-dourado-mxoygknx1.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "alt": "Colar de Elos Articulados Estruturados – Dourado"
+    },
+    {
       "id": "colar-de-contas-facetadas-com-pingente-pomba-paz-champagne-e-branco",
       "name": "Colar de Contas Facetadas com Pingente Pomba Paz – Champagne e Branco",
       "cat": "Colares",
