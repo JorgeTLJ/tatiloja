@@ -82,6 +82,28 @@
   },
   "products": [
     {
+      "id": "vestido-longo-tomara-que-caia-floral-azul-marinho-com-estampa-creme",
+      "name": "Vestido Longo Tomara que Caia Floral – Azul-Marinho com Estampa Creme",
+      "cat": "Vestidos",
+      "price": 229,
+      "oldPrice": null,
+      "sizes": [
+        "Único"
+      ],
+      "desc": "Elegância fluida e charme atemporal para dias ensolarados e ocasiões especiais.\n\nEste vestido longo em tom azul-marinho profundo traz modelagem tomara que caia com busto estruturado e estampa botânica delicada em tons creme e dourado. O recorte assimétrico franzido na altura do quadril cria um movimento leve na saia longa, enquanto o barrado estampado dá acabamento refinado à peça.",
+      "imgs": [
+        "img/vestido-longo-tomara-que-caia-floral-azul-marinho-com-estampa-creme-mxp42y3a0.jpg",
+        "img/vestido-longo-tomara-que-caia-floral-azul-marinho-com-estampa-creme-mxp430ap1.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "stock": {
+        "Único": 1
+      },
+      "alt": "Vestido Longo Tomara que Caia Floral – Azul-Marinho com Estampa Creme"
+    },
+    {
       "id": "colar-medalha-nossa-senhora-em-prata",
       "name": "Colar Medalha Nossa Senhora em Prata",
       "cat": "Colares",
