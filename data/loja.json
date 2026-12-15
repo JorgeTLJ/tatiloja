@@ -82,6 +82,34 @@
   },
   "products": [
     {
+      "id": "camisa-classica-em-tecido-plano-amarelo-manteiga",
+      "name": "Camisa Clássica em Tecido Plano Amarelo-Manteiga",
+      "cat": "Blusas",
+      "price": 199,
+      "oldPrice": null,
+      "sizes": [
+        "P",
+        "M",
+        "G",
+        "GG"
+      ],
+      "desc": "Luminosidade suave, frescor e elegância natural para composições do dia a dia ao trabalho.\n\nEsta camisa em tom amarelo-manteiga claro e tecido plano de trama leve une modelagem solta com caimento fluido e confortável. Conta com colarinho estruturado, fechamento frontal por botões, bolso chapado no lado esquerdo do peito e mangas com barra dobrada que trazem um visual equilibrado e refinado.",
+      "imgs": [
+        "img/camisa-classica-em-tecido-plano-amarelo-manteiga-mxp4f81k0.jpg",
+        "img/camisa-classica-em-tecido-plano-amarelo-manteiga-mxp4fac71.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "stock": {
+        "P": 1,
+        "M": 1,
+        "G": 1,
+        "GG": 1
+      },
+      "alt": "Camisa Clássica em Tecido Plano Amarelo-Manteiga"
+    },
+    {
       "id": "camisa-classica-em-tecido-plano-branco",
       "name": "Camisa Clássica em Tecido Plano Branco",
       "cat": "Blusas",
