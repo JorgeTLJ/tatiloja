@@ -185,7 +185,7 @@
       "id": "colar-medalha-nossa-senhora-em-prata",
       "name": "Colar Medalha Nossa Senhora em Prata",
       "cat": "Colares",
-      "price": 98,
+      "price": 89,
       "oldPrice": null,
       "sizes": [
         "Único"
@@ -198,13 +198,16 @@
       "mp": "",
       "soldOut": false,
       "visible": true,
-      "alt": "Colar Medalha Nossa Senhora em Prata"
+      "alt": "Colar Medalha Nossa Senhora em Prata",
+      "stock": {
+        "Único": 1
+      }
     },
     {
       "id": "colar-de-elos-articulados-estruturados-dourado",
       "name": "Colar de Elos Articulados Estruturados – Dourado",
       "cat": "Colares",
-      "price": 98,
+      "price": 89,
       "oldPrice": null,
       "sizes": [
         "Único"
@@ -217,13 +220,16 @@
       "mp": "",
       "soldOut": false,
       "visible": true,
-      "alt": "Colar de Elos Articulados Estruturados – Dourado"
+      "alt": "Colar de Elos Articulados Estruturados – Dourado",
+      "stock": {
+        "Único": 1
+      }
     },
     {
       "id": "colar-de-contas-facetadas-com-pingente-pomba-paz-champagne-e-branco",
       "name": "Colar de Contas Facetadas com Pingente Pomba Paz – Champagne e Branco",
       "cat": "Colares",
-      "price": 98,
+      "price": 89,
       "oldPrice": null,
       "sizes": [
         "Único"
@@ -236,7 +242,10 @@
       "mp": "",
       "soldOut": false,
       "visible": true,
-      "alt": "Colar de Contas Facetadas com Pingente Pomba Paz – Champagne e Branco"
+      "alt": "Colar de Contas Facetadas com Pingente Pomba Paz – Champagne e Branco",
+      "stock": {
+        "Único": 1
+      }
     },
     {
       "id": "regata-canelada-gola-americana-alice-preta-com-contraste-branco",
