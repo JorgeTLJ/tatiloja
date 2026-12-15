@@ -82,6 +82,25 @@
   },
   "products": [
     {
+      "id": "colar-de-contas-facetadas-com-pingente-pomba-paz-champagne-e-branco",
+      "name": "Colar de Contas Facetadas com Pingente Pomba Paz – Champagne e Branco",
+      "cat": "Colares",
+      "price": 98,
+      "oldPrice": null,
+      "sizes": [
+        "Único"
+      ],
+      "desc": "Delicadeza, brilho sutil e significado em uma peça atemporal.\n\nO Colar Pomba Paz combina a luminosidade discreta das contas facetadas em tom champagne com um pingente central esculpido em formato de pomba branca, ladeado por pequenos detalhes dourados. Uma peça leve e sofisticada, perfeita para iluminar o colo com suavidade e elegância.",
+      "imgs": [
+        "img/colar-de-contas-facetadas-com-pingente-pomba-paz-champagne-e-branco-mxoych1a0.jpg",
+        "img/colar-de-contas-facetadas-com-pingente-pomba-paz-champagne-e-branco-mxoycq451.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "alt": "Colar de Contas Facetadas com Pingente Pomba Paz – Champagne e Branco"
+    },
+    {
       "id": "regata-canelada-gola-americana-alice-preta-com-contraste-branco",
       "name": "Regata Canelada Gola Americana Alice – Preta com Contraste Branco",
       "cat": "Regatas",
