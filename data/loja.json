@@ -82,6 +82,34 @@
   },
   "products": [
     {
+      "id": "camisa-classica-em-tecido-plano-rosa-claro",
+      "name": "Camisa Clássica em Tecido Plano Rosa-Claro",
+      "cat": "Camisetas",
+      "price": 199,
+      "oldPrice": null,
+      "sizes": [
+        "P",
+        "M",
+        "G",
+        "GG"
+      ],
+      "desc": "Delicadeza, frescor e elegância natural para composições do dia a dia ao trabalho.\n\nEsta camisa em tom rosa-claro suave e tecido plano de trama leve une modelagem solta com caimento fluido e confortável. Conta com colarinho estruturado, fechamento frontal por botões no tom da peça, bolso chapado no lado esquerdo do peito e mangas com barra dobrada que trazem um ar despojado e refinado.",
+      "imgs": [
+        "img/camisa-classica-em-tecido-plano-rosa-claro-mxp4ncl00.jpg",
+        "img/camisa-classica-em-tecido-plano-rosa-claro-mxp4njdq1.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "stock": {
+        "P": 1,
+        "M": 1,
+        "G": 1,
+        "GG": 1
+      },
+      "alt": "Camisa Clássica em Tecido Plano Rosa-Claro"
+    },
+    {
       "id": "camisa-classica-em-tecido-plano-amarelo-manteiga",
       "name": "Camisa Clássica em Tecido Plano Amarelo-Manteiga",
       "cat": "Camisas",
