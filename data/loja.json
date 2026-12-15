@@ -82,6 +82,25 @@
   },
   "products": [
     {
+      "id": "colar-medalha-nossa-senhora-em-prata",
+      "name": "Colar Medalha Nossa Senhora em Prata",
+      "cat": "Colares",
+      "price": 98,
+      "oldPrice": null,
+      "sizes": [
+        "Único"
+      ],
+      "desc": "Fé, proteção e delicadeza em uma joia atemporal.\n\nEste colar em acabamento prateado traz uma medalha circular com a imagem de Nossa Senhora ao centro, envolvida por um halo de pedras brilhantes e detalhes em azul profundo que realçam a peça com serenidade e elegância. A corrente fina acompanha o decote de forma leve e discreta, tornando a joia perfeita para estar sempre por perto.",
+      "imgs": [
+        "img/colar-medalha-nossa-senhora-em-prata-mxp3udky0.jpg",
+        "img/colar-medalha-nossa-senhora-em-prata-mxp3uxxz1.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "alt": "Colar Medalha Nossa Senhora em Prata"
+    },
+    {
       "id": "colar-de-elos-articulados-estruturados-dourado",
       "name": "Colar de Elos Articulados Estruturados – Dourado",
       "cat": "Colares",
