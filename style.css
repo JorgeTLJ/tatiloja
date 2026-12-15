@@ -310,7 +310,8 @@ html.w-open, html.w-open body { overflow: hidden; }
 .switch { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-left: auto; padding-top: 8px; }
 .switch-link { border: 0; background: transparent; padding: 4px 0; color: var(--gold); font-weight: 500; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid var(--gold-line); }
 .switch-link:hover { color: var(--ink); border-color: var(--ink); }
-.sortbar { display: flex; justify-content: flex-end; padding-bottom: 18px; }
+.sortbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 18px; }
+.sortlbl { color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
 .tools { padding-bottom: 6px; }
 @media (max-width: 720px) { .switch { width: 100%; justify-content: flex-end; padding-top: 4px; } }
 @media (max-width: 720px) { .chip { padding: 6px 14px; min-height: 36px; font-size: 13px; } .tools { gap: 8px 12px; } }
@@ -373,3 +374,4 @@ html.p-open, html.p-open body { overflow: hidden; }
 @media (min-width: 820px) { .pm:has(.thumbs[hidden]) { grid-template-columns: minmax(0, 1fr) minmax(340px, 430px); } }
 .card { text-decoration: none; color: inherit; cursor: pointer; }
 @media (min-width: 820px) { .pm .pic { background: transparent; } }
+@media (max-width: 720px) { .sortlbl { flex-basis: 100%; margin: 0 0 -2px; } }

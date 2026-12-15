@@ -449,7 +449,12 @@ function startSlides() {
   }, 1200);
 }
 if (PAY_URL) fetch(PAY_URL + '/estoque').then(r => r.json()).then(j => { AVAIL = j.estoque || {}; renderGrid(); }).catch(() => {});
-$('#sort').addEventListener('change', e => { sort = e.target.value; renderGrid(); });
+$('#sortbar').addEventListener('click', e => {
+  const b = e.target.closest('[data-sort]'); if (!b) return;
+  sort = b.dataset.sort;
+  $('#sortbar').querySelectorAll('[data-sort]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  renderGrid();
+});
 
 /* ============ INÍCIO ============ */
 $('#welcomeLogo').src = 'img/logo.jpg?v=1795631508';
