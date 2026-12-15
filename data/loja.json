@@ -82,6 +82,32 @@
   },
   "products": [
     {
+      "id": "camisa-classica-em-tecido-plano-branco",
+      "name": "Camisa Clássica em Tecido Plano Branco",
+      "cat": "Blusas",
+      "price": 199,
+      "oldPrice": null,
+      "sizes": [
+        "P",
+        "M",
+        "G"
+      ],
+      "desc": "Leveza, frescor e elegância atemporal para composições do dia a dia ao trabalho.\n\nEsta camisa branca em tecido plano de toque leve e textura natural combina corte clássico com caimento solto e confortável. Conta com colarinho estruturado, fechamento frontal por botões, bolso chapado no lado esquerdo do peito e mangas com barra dobrada que trazem um ar despojado e refinado à peça.",
+      "imgs": [
+        "img/camisa-classica-em-tecido-plano-branco-mxp4a0ed0.jpg",
+        "img/camisa-classica-em-tecido-plano-branco-mxp4a25u1.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "stock": {
+        "P": 1,
+        "M": 1,
+        "G": 1
+      },
+      "alt": "Camisa Clássica em Tecido Plano Branco"
+    },
+    {
       "id": "vestido-longo-tomara-que-caia-floral-azul-marinho-com-estampa-creme",
       "name": "Vestido Longo Tomara que Caia Floral – Azul-Marinho com Estampa Creme",
       "cat": "Vestidos",
