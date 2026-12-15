@@ -82,6 +82,34 @@
   },
   "products": [
     {
+      "id": "shorts-alfaiataria-em-jeans-escuro-pespontos-contrastantes",
+      "name": "Shorts Alfaiataria em Jeans Escuro – Pespontos Contrastantes",
+      "cat": "Shorts",
+      "price": 219,
+      "oldPrice": null,
+      "sizes": [
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "desc": "Estrutura impecável e versatilidade para composições casuais sofisticadas.\n\nEste shorts de alfaiataria em jeans escuro une o caimento estruturado ao conforto do dia a dia. Conta com cós com passantes, fechamento frontal com botão metálico e zíper, bolsos frontais bem marcados, costura vertical alongadora e pespontos contrastantes que valorizam o acabamento da peça.",
+      "imgs": [
+        "img/shorts-alfaiataria-em-jeans-escuro-pespontos-contrastantes-mxpc4pas0.jpg",
+        "img/shorts-alfaiataria-em-jeans-escuro-pespontos-contrastantes-mxpc51la1.jpg"
+      ],
+      "mp": "",
+      "soldOut": false,
+      "visible": true,
+      "stock": {
+        "36": 1,
+        "38": 1,
+        "40": 1,
+        "42": 1
+      },
+      "alt": "Shorts Alfaiataria em Jeans Escuro – Pespontos Contrastantes"
+    },
+    {
       "id": "camisa-classica-em-tecido-plano-rosa-claro",
       "name": "Camisa Clássica em Tecido Plano Rosa-Claro",
       "cat": "Camisas",
