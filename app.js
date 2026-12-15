@@ -371,13 +371,14 @@ $('#pWhats').addEventListener('click', e => {
 /* ============ VITRINE ============ */
 let section = 'Todos', sub = 'Todos', sort = 'new';
 const JEWEL_CATS = (DATA.settings && DATA.settings.semijoiasCats) || ['Brincos', 'Colares', 'Pulseiras', 'Anéis', SEMIJOIAS];
+const ROUPA_CATS_FIXAS = ['Camisetas'];
 const isJewel = p => JEWEL_CATS.includes(p.cat);
 const inSection = p => section === 'Todos' || (section === 'Roupas' ? !isJewel(p) : isJewel(p));
 const inFilter = p => inSection(p) && (sub === 'Todos' || p.cat === sub);
 function subCats() {
   const used = [...new Set(PRODUCTS.filter(inSection).map(p => p.cat))];
   if (section === 'Semijoias') return [...new Set([...JEWEL_CATS.filter(c => c !== SEMIJOIAS), ...used])];
-  return used;
+  return [...new Set([...used, ...ROUPA_CATS_FIXAS])];
 }
 function setSection(s) { section = s; sub = 'Todos'; renderChips(); renderGrid(); }
 
@@ -416,6 +417,7 @@ function renderGrid() {
   if (sort === 'asc') items = [...items].sort((a, b) => a.price - b.price);
   if (sort === 'desc') items = [...items].sort((a, b) => b.price - a.price);
   $('#count').textContent = items.length + (items.length === 1 ? ' peça' : ' peças');
+  if (!items.length) { grid.innerHTML = '<div class="empty-card"><h3>' + (sub !== 'Todos' ? sub : 'Nada por aqui') + ' em breve</h3><p>Estamos preparando as fotos. Enquanto isso, chame no WhatsApp e mostramos as peças disponíveis na loja.</p><a class="btn" href="' + waLink('Olá, Tati Loja! Quero ver ' + (sub !== 'Todos' ? sub.toLowerCase() : 'as peças') + ' disponíveis.') + '" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>'; return; }
   items.forEach(p => {
     const b = document.createElement('a');
     b.href = '?p=' + encodeURIComponent(p.id); b.className = 'card';
