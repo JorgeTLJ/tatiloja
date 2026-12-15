@@ -84,7 +84,7 @@
     {
       "id": "camisa-classica-em-tecido-plano-rosa-claro",
       "name": "Camisa Clássica em Tecido Plano Rosa-Claro",
-      "cat": "Camisetas",
+      "cat": "Camisa",
       "price": 199,
       "oldPrice": null,
       "sizes": [
@@ -110,7 +110,7 @@
     {
       "id": "camisa-classica-em-tecido-plano-amarelo-manteiga",
       "name": "Camisa Clássica em Tecido Plano Amarelo-Manteiga",
-      "cat": "Camisetas",
+      "cat": "Camisa",
       "price": 199,
       "oldPrice": null,
       "sizes": [
@@ -136,7 +136,7 @@
     {
       "id": "camisa-classica-em-tecido-plano-branco",
       "name": "Camisa Clássica em Tecido Plano Branco",
-      "cat": "Camisetas",
+      "cat": "Camisa",
       "price": 199,
       "oldPrice": null,
       "sizes": [
