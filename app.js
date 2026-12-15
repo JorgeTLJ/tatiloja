@@ -490,4 +490,21 @@ if (directId && byId[directId]) {
   try { sessionStorage.setItem('tatiloja.entrou', '1'); history.replaceState({ p: directId, direct: true }, '', location.search); } catch (e) {}
   openProduct(directId, false);
 }
+
+/* Links curtos: tatiloja.com.br/camisas -> /?c=camisas (categoria ou seção) */
+const slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const linkCat = new URLSearchParams(location.search).get('c');
+if (linkCat && !(directId && byId[directId])) {
+  const want = slug(linkCat);
+  const allCats = [...new Set([...PRODUCTS.map(p => p.cat), ...JEWEL_CATS, ...ROUPA_CATS_FIXAS])];
+  const hit = allCats.find(c => slug(c) === want);
+  const secs = { roupas: 'Roupas', semijoias: 'Semijoias', todos: 'Todos' };
+  if (secs[want]) { section = secs[want]; sub = 'Todos'; }
+  else if (hit) { section = JEWEL_CATS.includes(hit) ? 'Semijoias' : 'Roupas'; sub = hit; }
+  if (secs[want] || hit) {
+    welcome.hidden = true; root.classList.remove('w-open');
+    try { sessionStorage.setItem('tatiloja.entrou', '1'); } catch (e) {}
+    renderChips(); renderGrid();
+  }
+}
 }
